@@ -1,73 +1,41 @@
-# Novel-Apps - Browser Version
+# Novel Apps
 
-A comprehensive set of tools for novelists and writers, built with React and Vite, and deployable on GitHub Pages.
+Novel Apps is a collection of browser tools for splitting novels into chapters,
+converting EPUB and ZIP files, and working with Novelist backups.
 
-## Features
+[Open Novel Apps](https://novel-apps.vercel.app/)
 
-- **EPUB Chapter Splitter**: Extract chapters from EPUB files into individual text files
-- **ZIP to EPUB Converter**: Convert ZIP files containing text chapters into EPUB format
-- **EPUB to ZIP Converter**: Extract chapters from EPUB files into a ZIP of text files
-- **Backup File Management**: Create, extend, merge, and manipulate novel backup files
-- **Find & Replace**: Perform search and replace operations within backup files
-- **Augment Backup with ZIP**: Add chapters from ZIP files to existing backups
+## Pick a tool
 
-## Browser Compatibility
+| What you want to do | Tool |
+| --- | --- |
+| Extract individual or grouped chapters from an EPUB | **EPUB Chapter Splitter** |
+| Convert an EPUB to a ZIP of text chapters, or turn a ZIP of text chapters into an EPUB | **ZIP ↔ EPUB** |
+| Split a plain-text novel, edit chapters, and export ZIP or EPUB | **Novel Splitter** |
+| Create a backup from ZIP, append new chapters, or combine backups | **Create Backup from ZIP**, **Augment Backup with ZIP**, or **Merge Backup Files** |
+| Search or change text inside a backup | **Find & Replace in Backup** |
+| Browse a ZIP of backups by series and extract selected files | **Backup Organizer** |
 
-This version is fully compatible with modern browsers and includes:
-- ✅ Standard browser file upload/download APIs
-- ✅ JSZip for file compression/decompression
-- ✅ Modern ES modules and React
-- ✅ Responsive design for all screen sizes
-- ✅ PWA support for offline functionality
+File processing runs in your browser. Keep an original copy of any manuscript
+or backup before converting or editing it.
 
-## Local Development
+## Run locally
 
-This project uses Vite for a fast development experience.
+With Node.js and npm installed, run from the repository root:
 
-1. Clone the repository.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser and navigate to the local URL (e.g., `http://localhost:5173`).
-
-## GitHub Pages Deployment
-
-This project is configured for automatic deployment to GitHub Pages using GitHub Actions. The workflow will automatically build the project and deploy the static assets.
-
-1. Go to your repository on GitHub.
-2. Navigate to **Settings** → **Pages**.
-3. Under "Build and deployment", set the **Source** to **GitHub Actions**.
-4. The site will be automatically built and deployed on every push to the `main` branch.
-
-## File Structure
-
-```
-├── dist/                   # Build output for deployment
-├── public/                 # Static assets (icons, fonts)
-├── src/                    # Source code
-│   ├── components/         # React components
-│   ├── contexts/           # React contexts
-│   ├── pages/              # Page components
-│   ├── tools/              # Tool logic components
-│   ├── utils/              # Helper functions and types
-│   └── App.tsx             # Main App component
-├── .github/workflows/      # CI/CD workflows
-├── index.html              # Main HTML template
-├── index.css               # Main stylesheet
-├── index.tsx               # Application entry point
-├── package.json            # Project dependencies and scripts
-└── vite.config.ts          # Vite configuration
+```bash
+npm ci
+npm run dev
 ```
 
-## Contributing
+Open the local URL printed by Vite. Run `npm run build` to produce the static
+site in `dist/`. The dashboard is defined in [`src/pages/Dashboard.tsx`](src/pages/Dashboard.tsx).
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test locally
-5. Submit a pull request
+## Deployment
+
+The live link above uses Vercel. The repository also keeps a [GitHub Pages workflow](.github/workflows/deploy.yml), currently disabled. If you enable Pages on your own fork, choose **GitHub Actions** as the source and check Vite’s base path for your Pages URL.
+
+## License
+
+[`package.json`](package.json) lists ISC. This repository does not include a
+standalone license file.
